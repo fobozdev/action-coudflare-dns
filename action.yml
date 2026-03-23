@@ -1,0 +1,42 @@
+name: 'Cloudflare DNS'
+description: 'Create or update a Cloudflare DNS record (upsert by type + name)'
+author: 'fobozdev'
+
+branding:
+  icon: 'cloud'
+  color: 'orange'
+
+inputs:
+  type:
+    description: 'DNS record type (e.g. A, AAAA, CNAME, TXT)'
+    required: true
+  name:
+    description: 'DNS record name (e.g. example.com or sub.example.com)'
+    required: true
+  content:
+    description: 'DNS record content (e.g. IP address or target hostname)'
+    required: true
+  ttl:
+    description: 'Time to live in seconds (1 = automatic)'
+    required: false
+    default: '1'
+  proxied:
+    description: 'Whether the record is proxied through Cloudflare'
+    required: false
+    default: 'false'
+  token:
+    description: 'Cloudflare API token with DNS edit permissions'
+    required: true
+  zone:
+    description: 'Cloudflare Zone ID'
+    required: true
+
+outputs:
+  record_id:
+    description: 'The ID of the created or updated DNS record'
+  name:
+    description: 'The name of the created or updated DNS record'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
