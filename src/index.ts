@@ -18,12 +18,19 @@ async function run(): Promise<void> {
     if (!token) throw new Error('Input "token" must not be empty');
     if (!zone) throw new Error('Input "zone" must not be empty');
 
-    const ttl = parseInt(ttlRaw, 10);
-    if (isNaN(ttl) || ttl < 1) {
+    if (!/^\d+$/.test(ttlRaw.trim())) {
+      throw new Error(`Input "ttl" must be a positive integer, got: ${ttlRaw}`);
+    }
+    const ttl = Number(ttlRaw.trim());
+    if (ttl < 1) {
       throw new Error(`Input "ttl" must be a positive integer, got: ${ttlRaw}`);
     }
 
-    const proxied = proxiedRaw.toLowerCase() === 'true';
+    const proxiedNorm = proxiedRaw.trim().toLowerCase();
+    if (proxiedNorm !== 'true' && proxiedNorm !== 'false') {
+      throw new Error(`Input "proxied" must be "true" or "false", got: ${proxiedRaw}`);
+    }
+    const proxied = proxiedNorm === 'true';
 
     const input: DNSRecordInput = { type, name, content, ttl, proxied };
 
